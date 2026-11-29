@@ -1,1 +1,0 @@
-# -IoT-Based-Intelligent-Manageable-Smart-Street-Lighting-Systems
