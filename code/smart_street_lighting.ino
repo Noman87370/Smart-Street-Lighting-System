@@ -13,12 +13,6 @@
     full brightness; otherwise it remains at the low standby level.
   - During daylight, all LEDs are off.
 
-  IMPORTANT:
-  The paper does not publish a source-code listing or a definitive
-  ESP32 GPIO pin table. The GPIO assignments below are practical
-  implementation assumptions, not verified original project pins.
-  Check and adapt them to your physical wiring before powering on.
-
   Hardware assumptions:
   - ESP32 development board
   - 1 LDR + 10k resistor as a voltage divider
@@ -64,7 +58,7 @@ float readDistanceCm(int index) {
 
   unsigned long duration = pulseIn(ECHO_PINS[index], HIGH, ECHO_TIMEOUT_US);
   if (duration == 0) {
-    return -1; // No valid echo
+    return -1; 
   }
 
   return (duration * 0.0343f) / 2.0f;
@@ -99,7 +93,7 @@ void setup() {
 void loop() {
   int lightLevel = analogRead(LDR_PIN);
 
-  // This assumes the LDR divider produces a lower ADC value in darkness.
+  
   // If your divider is wired the other way around, reverse this comparison.
   bool isNight = lightLevel < NIGHT_THRESHOLD;
 
